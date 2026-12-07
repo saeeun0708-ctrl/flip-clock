@@ -386,6 +386,55 @@ swReset.addEventListener('click', () => {
   poke();
 });
 
+// ===== 배경 음악 (유튜브 플레이어) =====
+const MUSIC_ID = 'crdMtHWS_88';
+const musicBtn = $('#btn-music');
+const musicBox = $('#music-box');
+let ytPlayer = null;
+let ytLoading = false;
+let musicOn = false;
+
+// 유튜브 IFrame API는 처음 음악을 켤 때만 불러옴
+function loadYouTubeApi() {
+  return new Promise((resolve) => {
+    if (window.YT && window.YT.Player) return resolve();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
+    if (!ytLoading) {
+      ytLoading = true;
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  });
+}
+
+async function setMusic(on) {
+  musicOn = on;
+  musicBtn.classList.toggle('on', on);
+  musicBtn.setAttribute('aria-pressed', String(on));
+  musicBox.classList.toggle('gone', !on);
+
+  if (!on) {
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    return;
+  }
+  if (ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); return; }
+  if (ytPlayer) return; // 만드는 중
+
+  await loadYouTubeApi();
+  ytPlayer = new YT.Player('yt-player', {
+    videoId: MUSIC_ID,
+    // loop는 playlist에 같은 영상을 넣어야 동작 → 한 곡 반복
+    playerVars: { autoplay: 1, loop: 1, playlist: MUSIC_ID, playsinline: 1, rel: 0 },
+    events: {
+      onReady: (e) => { if (musicOn) e.target.playVideo(); else e.target.pauseVideo(); },
+    },
+  });
+}
+
+musicBtn.addEventListener('click', () => setMusic(!musicOn));
+
 // ===== 화면 꺼짐 방지 =====
 let wakeLock = null;
 
