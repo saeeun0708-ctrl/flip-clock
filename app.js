@@ -426,6 +426,7 @@ async function setMusic(on) {
   musicBtn.classList.toggle('on', on);
   musicBtn.setAttribute('aria-pressed', String(on));
   musicBox.classList.toggle('gone', !on);
+  body.classList.toggle('music-on', on); // 플레이어에 가리는 요소 위치 조정용
 
   if (!on) {
     if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();

@@ -371,7 +371,7 @@ body.idle .ui { opacity: 0; pointer-events: none; }
   position: fixed;
   right: calc(env(safe-area-inset-right) + 2vmin);
   bottom: calc(env(safe-area-inset-bottom) + 2vmin);
-  width: 356px;  /* 유튜브 최소 크기 200px 높이 기준 16:9 */
+  width: 200px;  /* 유튜브 플레이어 최소 크기 */
   height: 200px;
   z-index: 20;
   border-radius: 12px;
@@ -455,4 +455,15 @@ body.ringing .bar { display: none; }
   #music-box { bottom: calc(env(safe-area-inset-bottom) + 2.5vmin + 64px); }
   .tab { padding: 0 12px; }
   .chip { padding: 0 12px; }
+}
+
+/* 음악 플레이어(오른쪽 아래)가 켜지면 1/100초를 왼쪽 아래로 옮김 */
+body.music-on .sw-row .centi {
+  right: auto;
+  left: calc(var(--cw) * 0.02);
+}
+
+/* 아이폰 가로: 카드 아래 1/100초가 화면 밖으로 나가지 않도록 카드 높이를 조금 줄임 */
+@media (max-height: 500px) {
+  .sw-row.sizer { --maxh: 72vh; }
 }
