@@ -231,7 +231,7 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 #view-clock .date {
   position: absolute;
   /* 문구 바로 아래 */
-  top: calc(env(safe-area-inset-top) + 1.6vh + var(--quote-size) * 1.4 + 0.6vh);
+  top: calc(env(safe-area-inset-top) + 2.2vh);
   left: 0;
   right: 0;
   text-align: center;
@@ -500,4 +500,11 @@ body.music-on .sw-row .centi {
 @media (max-width: 600px) {
   .quote { padding: 0 56px; letter-spacing: 0.02em; }
   :root { --quote-size: 11px; }
+}
+
+/* 상단 문구는 타이머 화면에서만 표시 (시계에서는 날짜와 겹치므로) */
+body:not([data-view="timer"]) .quote { display: none; }
+body:not([data-view="timer"]) {
+  --quote-h: calc(env(safe-area-inset-top) + 1vh);
+  --clock-head: calc(env(safe-area-inset-top) + 2.2vh + var(--date-size) * 1.4 + 1vh);
 }
