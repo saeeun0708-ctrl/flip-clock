@@ -103,6 +103,10 @@ const clock = {
   m: new FlipCard(clockCards),
   s: new FlipCard(clockCards),
 };
+// 시 카드 왼쪽 위에 AM/PM 표시
+const ampmEl = document.createElement('span');
+ampmEl.className = 'ampm';
+clock.h.el.appendChild(ampmEl);
 const dateEl = $('#date');
 const dateFmt = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
 const secondsBtn = $('#btn-seconds');
@@ -117,7 +121,11 @@ function applySeconds() {
 
 function renderClock(animate) {
   const d = new Date();
-  clock.h.set(pad(d.getHours()), animate); // 24시간제
+  // 12시간제: 0시 → 12, 13시 → 1
+  const hours = d.getHours();
+  clock.h.set(String(hours % 12 || 12), animate);
+  const ampm = hours < 12 ? 'AM' : 'PM';
+  if (ampmEl.textContent !== ampm) ampmEl.textContent = ampm;
   clock.m.set(pad(d.getMinutes()), animate);
   clock.s.set(pad(d.getSeconds()), animate && showSeconds);
   const dateText = dateFmt.format(d);
@@ -217,7 +225,7 @@ const tReset = $('#t-reset');
 
 const timer = {
   state: 'setup',            // setup | running | paused | ringing
-  set: store.get('timerSet', { h: 0, m: 5, s: 0 }),
+  set: { h: 0, m: 30, s: 0 }, // 앱을 열 때마다 30분으로 시작
   endAt: 0,                  // 실행 중: 끝나는 시각 (ms)
   remainMs: 0,               // 일시정지: 남은 시간
   totalAtStart: 0,
@@ -286,7 +294,6 @@ document.querySelectorAll('[data-preset]').forEach((btn) => {
     if (timer.state !== 'setup') return;
     const sec = Number(btn.dataset.preset);
     timer.set = { h: Math.floor(sec / 3600), m: Math.floor((sec % 3600) / 60), s: sec % 60 };
-    store.set('timerSet', timer.set);
     renderTimer(true);
   });
 });

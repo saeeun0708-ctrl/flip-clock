@@ -165,6 +165,17 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 }
 
 /* ===== 시계 ===== */
+.ampm {
+  position: absolute;
+  left: calc(var(--cw) * 0.06);
+  top: calc(var(--ch) * 0.06);
+  z-index: 4; /* 넘어가는 잎보다 위 */
+  font-size: max(12px, calc(var(--ch) * 0.075));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
 .date {
   font-size: max(15px, 2.6vmin);
   color: var(--muted);
