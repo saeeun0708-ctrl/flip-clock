@@ -1,0 +1,312 @@
+:root {
+  --bg: #000;
+  --card: #1d1d1f;
+  --card-bottom: #18181a;
+  --digit: #ededed;
+  --muted: #8e8e93;
+  --line: #2c2c2e;
+  --font-digit: Inter, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--digit);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gone { display: none !important; }
+
+/* ===== 화면 배치 ===== */
+#app {
+  position: fixed;
+  inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.view {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vmin;
+  padding-bottom: 9vmin; /* 하단 탭 공간 */
+}
+body[data-view="clock"] #view-clock,
+body[data-view="timer"] #view-timer,
+body[data-view="stopwatch"] #view-stopwatch { display: flex; }
+
+/* ===== 카드 크기 계산 =====
+   --n: 카드 개수, --avail: 쓸 수 있는 가로 폭, --maxh: 카드 최대 높이 */
+.sizer {
+  --gap: 2.4vmin;
+  --avail: 92vw;
+  --maxh: 60vh;
+  --ratio: 0.92; /* 높이 / 너비 */
+  --cw: min(calc((var(--avail) - (var(--n, 2) - 1) * var(--gap)) / var(--n, 2)), calc(var(--maxh) / var(--ratio)));
+  --ch: calc(var(--cw) * var(--ratio));
+}
+.cards {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+}
+#timer-cards { --maxh: 44vh; }
+.sw-row.sizer { --avail: 68vw; --maxh: 52vh; }
+
+/* ===== 플립 카드 ===== */
+.flip {
+  position: relative;
+  width: var(--cw);
+  height: var(--ch);
+  font-family: var(--font-digit);
+  font-size: calc(var(--ch) * 0.74);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  perspective: calc(var(--ch) * 4);
+  --r: calc(var(--ch) * 0.048);
+}
+
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--card);
+}
+.half.top { top: 0; border-radius: var(--r) var(--r) 0 0; }
+.half.bottom { bottom: 0; border-radius: 0 0 var(--r) var(--r); background: var(--card-bottom); }
+
+/* 숫자는 카드 전체 높이로 놓고, 위/아래 절반만 잘라서 보여줌 */
+.half span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.half.top span { top: 0; }
+.half.bottom span { bottom: 0; }
+
+/* 넘어가는 잎: 위쪽 절반 자리에서 가운데 축을 기준으로 아래로 회전 */
+.leaf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50%;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  visibility: hidden;
+  z-index: 2;
+}
+.leaf .half {
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.leaf .back { transform: rotateX(180deg); }
+
+.flip.flipping .leaf {
+  visibility: visible;
+  animation: flip 0.55s cubic-bezier(0.45, 0.05, 0.75, 0.6) forwards;
+}
+/* 넘어가는 동안 앞면은 어두워지고 뒷면은 밝아짐 */
+.flip.flipping .front { animation: shade-out 0.55s ease-in forwards; }
+.flip.flipping .back { animation: shade-in 0.55s ease-out forwards; }
+
+@keyframes flip {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-180deg); }
+}
+@keyframes shade-out {
+  from { filter: brightness(1); }
+  to { filter: brightness(0.55); }
+}
+@keyframes shade-in {
+  from { filter: brightness(0.55); }
+  to { filter: brightness(1); }
+}
+
+/* 가운데 접힘선 */
+.flip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(2px, calc(var(--ch) * 0.009));
+  transform: translateY(-50%);
+  background: var(--bg);
+  z-index: 3;
+}
+
+/* ===== 시계 ===== */
+.date {
+  font-size: max(15px, 2.6vmin);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ===== 타이머 ===== */
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vmin;
+}
+.adj {
+  width: 100%;
+  height: 7vmin;
+  min-height: 44px;
+  border: 0;
+  border-radius: 1.5vmin;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.adj svg { width: max(24px, 3.4vmin); height: max(24px, 3.4vmin); }
+.adj:active { background: #111; color: var(--digit); }
+#view-timer:not([data-state="setup"]) .adj { visibility: hidden; }
+#view-timer:not([data-state="setup"]) .presets { visibility: hidden; }
+
+.presets { display: flex; gap: 1.5vmin; }
+
+/* ===== 스톱워치 ===== */
+.sw-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2vmin;
+}
+.centi {
+  font-family: var(--font-digit);
+  font-size: calc(var(--ch, 40vmin) * 0.19);
+  padding-bottom: calc(var(--ch, 40vmin) * 0.016);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-width: 2.4em;
+}
+
+/* ===== 버튼 ===== */
+.controls { display: flex; gap: 2vmin; }
+.btn {
+  min-width: max(110px, 18vmin);
+  min-height: 48px;
+  padding: 1.4vmin 3vmin;
+  font-size: max(16px, 2.4vmin);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #0e0e0f;
+  color: var(--digit);
+}
+.btn.primary { background: var(--digit); color: #000; border-color: var(--digit); }
+.btn:disabled { opacity: 0.3; cursor: default; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
+.chip {
+  min-height: 40px;
+  padding: 0.9vmin 2.4vmin;
+  font-size: max(14px, 2vmin);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+.chip:active { background: #111; }
+.chip.on { color: #000; background: var(--muted); border-color: var(--muted); }
+
+/* ===== 하단 탭 ===== */
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 2.5vmin);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.5vmin;
+  z-index: 10;
+}
+.tabs {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.tab {
+  min-height: 40px;
+  padding: 0.8vmin 2.6vmin;
+  font-size: max(14px, 2vmin);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+.tab.active { background: #1c1c1e; color: var(--digit); }
+body:not([data-view="clock"]) #btn-seconds { display: none; }
+
+/* 조작이 없으면 버튼류를 숨김 */
+.ui { transition: opacity 0.6s ease; }
+body.idle .ui { opacity: 0; pointer-events: none; }
+
+/* ===== 타이머 종료 깜빡임 ===== */
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+body.ringing #flash {
+  pointer-events: auto;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  0% { opacity: 0.85; }
+  50% { opacity: 0; }
+}
+#ring-hint {
+  display: none;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 4vmin);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #000;
+  color: var(--digit);
+  font-size: max(16px, 2.2vmin);
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 51;
+  pointer-events: none;
+}
+body.ringing #ring-hint { display: block; }
+body.ringing .bar { display: none; }

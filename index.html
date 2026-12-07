@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="플립시계">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>플립 시계</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="clock">
+  <main id="app">
+    <!-- 시계 -->
+    <section id="view-clock" class="view">
+      <div class="date" id="date"></div>
+      <div class="cards sizer" id="clock-cards"></div>
+    </section>
+
+    <!-- 타이머 -->
+    <section id="view-timer" class="view" data-state="setup">
+      <div class="cards sizer" id="timer-cards"></div>
+      <div class="presets">
+        <button class="chip" data-preset="60">1분</button>
+        <button class="chip" data-preset="300">5분</button>
+        <button class="chip" data-preset="600">10분</button>
+        <button class="chip" data-preset="1800">30분</button>
+        <button class="chip" data-preset="3600">1시간</button>
+      </div>
+      <div class="controls ui">
+        <button class="btn" id="t-reset">리셋</button>
+        <button class="btn primary" id="t-main">시작</button>
+      </div>
+    </section>
+
+    <!-- 스톱워치 -->
+    <section id="view-stopwatch" class="view">
+      <div class="sw-row sizer" id="sw-row">
+        <div class="cards" id="sw-cards"></div>
+        <div class="centi" id="sw-centi">.00</div>
+      </div>
+      <div class="controls ui">
+        <button class="btn" id="sw-reset">리셋</button>
+        <button class="btn primary" id="sw-main">시작</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 탭 -->
+  <nav class="bar ui">
+    <div class="tabs">
+      <button class="tab" data-view="clock">시계</button>
+      <button class="tab" data-view="timer">타이머</button>
+      <button class="tab" data-view="stopwatch">스톱워치</button>
+    </div>
+    <button class="chip" id="btn-seconds" aria-pressed="false">초</button>
+  </nav>
+
+  <!-- 타이머 종료 시 깜빡임 -->
+  <div id="flash"></div>
+  <div id="ring-hint">탭해서 끄기</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
