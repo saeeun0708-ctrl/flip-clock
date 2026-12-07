@@ -387,7 +387,19 @@ swReset.addEventListener('click', () => {
 });
 
 // ===== 배경 음악 (유튜브 플레이어) =====
-const MUSIC_ID = 'crdMtHWS_88';
+// 시간대별 음악: 9시 전 / 9시~20시 / 20시 이후
+const MUSIC = {
+  morning: 'b5VhiaJb7Rc',
+  day: 'crdMtHWS_88',
+  night: 'jRKT9eq_x08',
+};
+function musicIdForNow(d = new Date()) {
+  const h = d.getHours();
+  if (h < 9) return MUSIC.morning;
+  if (h >= 20) return MUSIC.night;
+  return MUSIC.day;
+}
+let currentMusicId = null;
 const musicBtn = $('#btn-music');
 const musicBox = $('#music-box');
 let ytPlayer = null;
@@ -419,18 +431,34 @@ async function setMusic(on) {
     if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
     return;
   }
-  if (ytPlayer && ytPlayer.playVideo) { ytPlayer.playVideo(); return; }
+  if (ytPlayer && ytPlayer.playVideo) {
+    const id = musicIdForNow();
+    if (id !== currentMusicId) { currentMusicId = id; ytPlayer.loadVideoById(id); }
+    else ytPlayer.playVideo();
+    return;
+  }
   if (ytPlayer) return; // 만드는 중
 
   await loadYouTubeApi();
+  currentMusicId = musicIdForNow();
   ytPlayer = new YT.Player('yt-player', {
-    videoId: MUSIC_ID,
-    // loop는 playlist에 같은 영상을 넣어야 동작 → 한 곡 반복
-    playerVars: { autoplay: 1, loop: 1, playlist: MUSIC_ID, playsinline: 1, rel: 0 },
+    videoId: currentMusicId,
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
     events: {
       onReady: (e) => { if (musicOn) e.target.playVideo(); else e.target.pauseVideo(); },
+      // 영상이 끝나면 처음부터 반복
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.ENDED && musicOn) { e.target.seekTo(0); e.target.playVideo(); }
+      },
     },
   });
+}
+
+// 재생 중에 9시/20시가 지나면 그 시간대 음악으로 바꿈
+function checkMusicSlot() {
+  if (!musicOn || !ytPlayer || !ytPlayer.loadVideoById) return;
+  const id = musicIdForNow();
+  if (id !== currentMusicId) { currentMusicId = id; ytPlayer.loadVideoById(id); }
 }
 
 musicBtn.addEventListener('click', () => setMusic(!musicOn));
@@ -456,6 +484,7 @@ function renderAll(animate) {
 
 function tick() {
   if (timer.state === 'running' && Date.now() >= timer.endAt) startAlarm();
+  checkMusicSlot();
   if (activeView === 'clock') renderClock(true);
   else if (activeView === 'timer' && timer.state === 'running') renderTimer(true);
   else if (activeView === 'stopwatch' && swState.running) renderSw(true); // rAF가 느려질 때를 대비한 보조 갱신
