@@ -497,10 +497,17 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// 화면 어디를 눌러도 버튼이 다시 보이고, 화면 꺼짐 방지를 다시 요청
-document.addEventListener('pointerdown', () => {
-  poke();
+// 빈 배경을 누르면 버튼을 보이기/숨기기 전환, 버튼을 누르면 계속 보이게 유지
+document.addEventListener('pointerdown', (e) => {
   requestWakeLock();
+  if (body.classList.contains('ringing')) return; // 알림 끄기 탭은 따로 처리
+  const onControl = e.target.closest('button, #music-box');
+  if (onControl || body.classList.contains('idle')) {
+    poke();
+  } else {
+    clearTimeout(idleTimer);
+    body.classList.add('idle');
+  }
 }, { capture: true });
 
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showView(t.dataset.view)));
