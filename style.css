@@ -72,13 +72,13 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 #timer-cards { --maxh: 44vh; }
 
 /* 시계: 화면을 꽉 채우는 큰 카드 */
-.clock-row.sizer { --avail: 96vw; --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
+.clock-row.sizer { --avail: 96vw; --maxh: min(80vh, calc(100vh - var(--clock-head) - 3vh)); --ratio: 1; --gap: 1.6vmin; }
 .clock-row.sizer.with-secs { --avail: 88vw; }
 .clock-row { display: flex; align-items: flex-end; gap: 1.4vmin; }
 
 /* 타이머 실행 중 / 스톱워치: 시계처럼 화면 가득 */
 #view-timer:not([data-state="setup"]) #timer-cards,
-.sw-row.sizer { --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
+.sw-row.sizer { --maxh: min(80vh, calc(100vh - var(--quote-h) - 3vh)); --ratio: 1; --gap: 1.6vmin; }
 #view-timer:not([data-state="setup"]) #timer-cards { --avail: 96vw; }
 .sw-row.sizer { --avail: 96vw; }
 /* 1/100초는 카드 바깥 오른쪽 아래에 띄워서 카드 폭을 최대로 */
@@ -212,10 +212,21 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
   font-size: var(--quote-size);
   line-height: 1.4;
   letter-spacing: 0.06em;
+  font-weight: 700; /* 작은 크기에서도 흐려 보이지 않게 */
   color: #ffffff;
   pointer-events: none;
 }
-:root { --quote-size: max(12px, 1.7vmin); }
+:root {
+  --quote-size: max(12px, 1.7vmin);
+  --date-size: max(15px, 2.6vmin);
+  /* 상단 문구가 차지하는 높이 / 문구+날짜가 차지하는 높이 */
+  --quote-h: calc(env(safe-area-inset-top) + 1.6vh + var(--quote-size) * 1.4 + 0.8vh);
+  --clock-head: calc(var(--quote-h) + var(--date-size) * 1.4 + 1vh);
+}
+/* 카드가 위쪽 문구·날짜를 덮지 않도록 그만큼 비워둠 */
+.view { padding-top: var(--quote-h); }
+#view-clock { padding-top: var(--clock-head); }
+#view-clock .date { z-index: 6; }
 
 #view-clock .date {
   position: absolute;
@@ -247,8 +258,8 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 }
 
 .date {
-  font-size: max(15px, 2.6vmin);
-  color: var(--muted);
+  font-size: var(--date-size);
+  color: #e5e5ea; /* 또렷하게 */
   letter-spacing: 0.04em;
 }
 
@@ -465,5 +476,28 @@ body.music-on .sw-row .centi {
 
 /* 아이폰 가로: 카드 아래 1/100초가 화면 밖으로 나가지 않도록 카드 높이를 조금 줄임 */
 @media (max-height: 500px) {
-  .sw-row.sizer { --maxh: 72vh; }
+  .sw-row.sizer { --maxh: min(72vh, calc(100vh - var(--quote-h) - 14vh)); }
+}
+
+/* 음악 버튼: 글씨 대신 음표 아이콘 */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 12px;
+}
+.icon-chip svg { width: 18px; height: 18px; }
+
+/* 음악 버튼: 오른쪽 위 */
+.music-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 1.2vh);
+  right: calc(env(safe-area-inset-right) + 2vmin);
+  z-index: 11;
+}
+/* 좁은 화면: 문구가 오른쪽 위 버튼과 겹치지 않게 */
+@media (max-width: 600px) {
+  .quote { padding: 0 56px; letter-spacing: 0.02em; }
+  :root { --quote-size: 11px; }
 }

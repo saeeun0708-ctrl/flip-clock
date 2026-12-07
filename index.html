@@ -24,10 +24,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Inter:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-view="clock">
+  <button class="chip icon-chip music-btn ui" id="btn-music" aria-pressed="false" aria-label="배경 음악"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
   <p class="quote">하루 30분이 기회를 만들고, 기회가 방향을 바꾼다.</p>
 
   <main id="app">
@@ -79,7 +80,6 @@
       <button class="tab" data-view="stopwatch">스톱워치</button>
     </div>
     <button class="chip" id="btn-seconds" aria-pressed="false">초</button>
-    <button class="chip" id="btn-music" aria-pressed="false">음악</button>
   </nav>
 
   <!-- 배경 음악: 유튜브 이용약관상 플레이어가 화면에 보여야 함 -->
