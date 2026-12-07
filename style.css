@@ -201,7 +201,7 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 /* 상단 문구: 아주 작은 흰 글씨 */
 .quote {
   position: fixed;
-  top: calc(env(safe-area-inset-top) + 4.5vh);
+  top: calc(env(safe-area-inset-top) + 7vh);
   left: 0;
   right: 0;
   margin: 0;
@@ -219,7 +219,7 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
   --quote-size: max(12px, 1.7vmin);
   --date-size: max(15px, 2.6vmin);
   /* 상단 문구가 차지하는 높이 / 문구+날짜가 차지하는 높이 */
-  --quote-h: calc(env(safe-area-inset-top) + 4.5vh + var(--quote-size) * 1.4 + 0.8vh);
+  --quote-h: calc(env(safe-area-inset-top) + 7vh + var(--quote-size) * 1.4 + 0.8vh);
   --clock-head: calc(var(--quote-h) + var(--date-size) * 1.4 + 1vh);
 }
 /* 카드가 위쪽 문구·날짜를 덮지 않도록 그만큼 비워둠 */
@@ -230,7 +230,7 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 #view-clock .date {
   position: absolute;
   /* 문구 바로 아래 */
-  top: calc(env(safe-area-inset-top) + 4.5vh);
+  top: calc(env(safe-area-inset-top) + 7vh);
   left: 0;
   right: 0;
   text-align: center;
@@ -505,5 +505,5 @@ body.music-on .sw-row .centi {
 body:not([data-view="timer"]) .quote { display: none; }
 body:not([data-view="timer"]) {
   --quote-h: calc(env(safe-area-inset-top) + 1vh);
-  --clock-head: calc(env(safe-area-inset-top) + 4.5vh + var(--date-size) * 1.4 + 1vh);
+  --clock-head: calc(env(safe-area-inset-top) + 7vh + var(--date-size) * 1.4 + 1vh);
 }
