@@ -198,9 +198,29 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 
 /* ===== 시계 ===== */
 #view-clock { padding-bottom: 0; }
+/* 상단 문구: 아주 작은 흰 글씨 */
+.quote {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 1.6vh);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 16px;
+  z-index: 6;
+  text-align: center;
+  font-family: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", serif;
+  font-size: var(--quote-size);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  pointer-events: none;
+}
+:root { --quote-size: max(12px, 1.7vmin); }
+
 #view-clock .date {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 2.2vh);
+  /* 문구 바로 아래 */
+  top: calc(env(safe-area-inset-top) + 1.6vh + var(--quote-size) * 1.4 + 0.6vh);
   left: 0;
   right: 0;
   text-align: center;
