@@ -80,7 +80,16 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 #view-timer:not([data-state="setup"]) #timer-cards,
 .sw-row.sizer { --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
 #view-timer:not([data-state="setup"]) #timer-cards { --avail: 96vw; }
-.sw-row.sizer { --avail: 82vw; } /* 오른쪽 1/100초 자리를 남겨둠 */
+.sw-row.sizer { --avail: 96vw; }
+/* 1/100초는 카드 바깥 오른쪽 아래에 띄워서 카드 폭을 최대로 */
+.sw-row { position: relative; }
+.sw-row .centi {
+  position: absolute;
+  right: calc(var(--cw) * 0.02);
+  top: calc(100% + var(--ch) * 0.03);
+  min-width: 0;
+  padding: 0;
+}
 #view-timer:not([data-state="setup"]),
 #view-stopwatch { padding-bottom: 0; }
 #view-timer:not([data-state="setup"]) .adj,
