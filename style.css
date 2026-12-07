@@ -75,7 +75,25 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 .clock-row.sizer { --avail: 96vw; --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
 .clock-row.sizer.with-secs { --avail: 88vw; }
 .clock-row { display: flex; align-items: flex-end; gap: 1.4vmin; }
-.sw-row.sizer { --avail: 68vw; --maxh: 52vh; }
+
+/* 타이머 실행 중 / 스톱워치: 시계처럼 화면 가득 */
+#view-timer:not([data-state="setup"]) #timer-cards,
+.sw-row.sizer { --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
+#view-timer:not([data-state="setup"]) #timer-cards { --avail: 96vw; }
+.sw-row.sizer { --avail: 82vw; } /* 오른쪽 1/100초 자리를 남겨둠 */
+#view-timer:not([data-state="setup"]),
+#view-stopwatch { padding-bottom: 0; }
+#view-timer:not([data-state="setup"]) .adj,
+#view-timer:not([data-state="setup"]) .presets { display: none; }
+/* 버튼은 카드 위에 겹쳐 띄우고, 조작이 없으면 사라짐 */
+#view-timer:not([data-state="setup"]) .controls,
+#view-stopwatch .controls {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 2.5vmin + 64px);
+  z-index: 5;
+}
 
 /* ===== 플립 카드 ===== */
 .flip {
@@ -239,8 +257,8 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 }
 .centi {
   font-family: var(--font-digit);
-  font-size: calc(var(--ch, 40vmin) * 0.19);
-  padding-bottom: calc(var(--ch, 40vmin) * 0.016);
+  font-size: calc(var(--ch, 40vmin) * 0.1);
+  padding-bottom: calc(var(--ch, 40vmin) * 0.02);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
