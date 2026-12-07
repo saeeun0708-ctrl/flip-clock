@@ -212,7 +212,6 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
   font-size: var(--quote-size);
   line-height: 1.4;
   letter-spacing: 0.06em;
-  font-weight: 700; /* 작은 크기에서도 흐려 보이지 않게 */
   color: #ffffff;
   pointer-events: none;
 }
