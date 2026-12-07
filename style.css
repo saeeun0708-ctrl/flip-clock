@@ -321,3 +321,17 @@ body.ringing #flash {
 }
 body.ringing #ring-hint { display: block; }
 body.ringing .bar { display: none; }
+
+/* ===== 높이가 낮은 화면 (아이폰 가로 등) ===== */
+@media (max-height: 500px) {
+  .view { gap: 10px; padding-bottom: 58px; }
+  #timer-cards { --maxh: 36vh; }
+  .unit { gap: 2px; }
+  .adj { height: 32px; min-height: 32px; }
+  .adj svg { width: 22px; height: 22px; }
+  .chip { min-height: 34px; padding: 0 14px; font-size: 13px; }
+  .btn { min-height: 40px; min-width: 96px; padding: 0 20px; font-size: 15px; }
+  .tab { min-height: 34px; padding: 0 14px; font-size: 13px; }
+  .bar { bottom: calc(env(safe-area-inset-bottom) + 8px); }
+  .date { font-size: 13px; }
+}
