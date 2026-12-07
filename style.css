@@ -427,3 +427,32 @@ body.ringing .bar { display: none; }
   .bar { bottom: calc(env(safe-area-inset-bottom) + 8px); }
   .date { font-size: 13px; }
 }
+
+/* ===== 작은 화면 보정 (아이폰 등) ===== */
+/* 하단 탭/버튼: 화면 전체 폭 기준으로 가운데 정렬해서 글자가 줄바꿈되지 않게 */
+.bar {
+  left: 0;
+  right: 0;
+  transform: none;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#view-timer:not([data-state="setup"]) .controls,
+#view-stopwatch .controls {
+  left: 0;
+  right: 0;
+  transform: none;
+  justify-content: center;
+}
+.tab, .chip, .btn { white-space: nowrap; }
+
+/* 음악 플레이어: 작은 화면에서는 최소 크기(200×200)로 */
+@media (max-width: 900px), (max-height: 500px) {
+  #music-box { width: 200px; height: 200px; }
+}
+/* 세로 아이폰: 하단 탭 위로 올림 */
+@media (max-width: 600px) {
+  #music-box { bottom: calc(env(safe-area-inset-bottom) + 2.5vmin + 64px); }
+  .tab { padding: 0 12px; }
+  .chip { padding: 0 12px; }
+}
