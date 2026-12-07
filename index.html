@@ -12,6 +12,16 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
   <title>플립 시계</title>
+  <meta name="description" content="검정 배경의 플립 탁상시계. 시계, 타이머, 스톱워치">
+  <!-- 링크 공유 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="플립 시계">
+  <meta property="og:description" content="검정 배경의 플립 탁상시계. 시계, 타이머, 스톱워치">
+  <meta property="og:url" content="https://saeeun0708-ctrl.github.io/flip-clock/">
+  <meta property="og:image" content="https://saeeun0708-ctrl.github.io/flip-clock/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
@@ -31,16 +41,18 @@
     <!-- 타이머 -->
     <section id="view-timer" class="view" data-state="setup">
       <div class="cards sizer" id="timer-cards"></div>
-      <div class="presets">
-        <button class="chip" data-preset="60">1분</button>
-        <button class="chip" data-preset="300">5분</button>
-        <button class="chip" data-preset="600">10분</button>
-        <button class="chip" data-preset="1800">30분</button>
-        <button class="chip" data-preset="3600">1시간</button>
-      </div>
-      <div class="controls ui">
-        <button class="btn" id="t-reset">리셋</button>
-        <button class="btn primary" id="t-main">시작</button>
+      <div class="timer-actions">
+        <div class="presets">
+          <button class="chip" data-preset="60">1분</button>
+          <button class="chip" data-preset="300">5분</button>
+          <button class="chip" data-preset="600">10분</button>
+          <button class="chip" data-preset="1800">30분</button>
+          <button class="chip" data-preset="3600">1시간</button>
+        </div>
+        <div class="controls ui">
+          <button class="btn" id="t-reset">리셋</button>
+          <button class="btn primary" id="t-main">시작</button>
+        </div>
       </div>
     </section>
 

@@ -224,30 +224,40 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 }
 
 /* ===== 타이머 ===== */
-.unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1vmin;
+/* 설정 화면: 카드 위쪽 절반을 누르면 +, 아래쪽 절반을 누르면 − */
+#view-timer[data-state="setup"] #timer-cards {
+  --avail: 97vw;
+  --gap: 1.4vmin;
+  --ratio: 0.98;
+  --maxh: 66vh;
 }
+.unit { position: relative; }
 .adj {
-  width: 100%;
-  height: 7vmin;
-  min-height: 44px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  z-index: 5;
   border: 0;
-  border-radius: 1.5vmin;
   background: transparent;
   color: var(--muted);
   display: flex;
-  align-items: center;
   justify-content: center;
 }
-.adj svg { width: max(24px, 3.4vmin); height: max(24px, 3.4vmin); }
-.adj:active { background: #111; color: var(--digit); }
-#view-timer:not([data-state="setup"]) .adj { visibility: hidden; }
-#view-timer:not([data-state="setup"]) .presets { visibility: hidden; }
+.adj.up { top: 0; align-items: flex-start; padding-top: calc(var(--ch) * 0.025); border-radius: var(--r, 12px) var(--r, 12px) 0 0; }
+.adj.down { bottom: 0; align-items: flex-end; padding-bottom: calc(var(--ch) * 0.025); border-radius: 0 0 var(--r, 12px) var(--r, 12px); }
+.adj svg { width: max(22px, calc(var(--ch) * 0.08)); height: max(22px, calc(var(--ch) * 0.08)); }
+.adj:active { background: rgba(255, 255, 255, 0.06); color: var(--digit); }
 
-.presets { display: flex; gap: 1.5vmin; }
+.timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5vmin 3vmin;
+  max-width: 96vw; /* 좁은 화면에서는 프리셋과 버튼이 두 줄로 */
+}
+.presets { display: flex; gap: 1.2vmin; }
 
 /* ===== 스톱워치 ===== */
 .sw-row {
@@ -366,10 +376,7 @@ body.ringing .bar { display: none; }
 /* ===== 높이가 낮은 화면 (아이폰 가로 등) ===== */
 @media (max-height: 500px) {
   .view { gap: 10px; padding-bottom: 58px; }
-  #timer-cards { --maxh: 36vh; }
-  .unit { gap: 2px; }
-  .adj { height: 32px; min-height: 32px; }
-  .adj svg { width: 22px; height: 22px; }
+  #view-timer[data-state="setup"] #timer-cards { --maxh: 58vh; }
   .chip { min-height: 34px; padding: 0 14px; font-size: 13px; }
   .btn { min-height: 40px; min-width: 96px; padding: 0 20px; font-size: 15px; }
   .tab { min-height: 34px; padding: 0 14px; font-size: 13px; }

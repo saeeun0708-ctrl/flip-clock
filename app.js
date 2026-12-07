@@ -188,11 +188,11 @@ function makeUnit(key) {
   const unit = document.createElement('div');
   unit.className = 'unit';
   const up = document.createElement('button');
-  up.className = 'adj';
+  up.className = 'adj up';
   up.innerHTML = CHEVRON_UP;
   up.setAttribute('aria-label', UNIT_NAME[key] + ' 늘리기');
   const down = document.createElement('button');
-  down.className = 'adj';
+  down.className = 'adj down';
   down.innerHTML = CHEVRON_DOWN;
   down.setAttribute('aria-label', UNIT_NAME[key] + ' 줄이기');
   unit.appendChild(up);
