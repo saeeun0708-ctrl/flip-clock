@@ -97,12 +97,13 @@ function poke() {
 }
 
 // ===== 시계 =====
+const clockRow = $('#clock-row');
 const clockCards = $('#clock-cards');
 const clock = {
   h: new FlipCard(clockCards),
   m: new FlipCard(clockCards),
-  s: new FlipCard(clockCards),
 };
+const secsEl = $('#clock-secs'); // 초는 분 카드 오른쪽 아래에 작은 숫자로
 // 시 카드 왼쪽 위에 AM/PM 표시
 const ampmEl = document.createElement('span');
 ampmEl.className = 'ampm';
@@ -113,8 +114,8 @@ const secondsBtn = $('#btn-seconds');
 let showSeconds = store.get('showSeconds', false);
 
 function applySeconds() {
-  clock.s.el.classList.toggle('gone', !showSeconds);
-  clockCards.style.setProperty('--n', showSeconds ? 3 : 2);
+  secsEl.classList.toggle('gone', !showSeconds);
+  clockRow.classList.toggle('with-secs', showSeconds);
   secondsBtn.classList.toggle('on', showSeconds);
   secondsBtn.setAttribute('aria-pressed', String(showSeconds));
 }
@@ -127,7 +128,8 @@ function renderClock(animate) {
   const ampm = hours < 12 ? 'AM' : 'PM';
   if (ampmEl.textContent !== ampm) ampmEl.textContent = ampm;
   clock.m.set(pad(d.getMinutes()), animate);
-  clock.s.set(pad(d.getSeconds()), animate && showSeconds);
+  const secs = pad(d.getSeconds());
+  if (secsEl.textContent !== secs) secsEl.textContent = secs;
   const dateText = dateFmt.format(d);
   if (dateEl.textContent !== dateText) dateEl.textContent = dateText;
 }

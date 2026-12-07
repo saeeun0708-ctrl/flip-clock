@@ -70,6 +70,11 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
   align-items: center;
 }
 #timer-cards { --maxh: 44vh; }
+
+/* 시계: 화면을 꽉 채우는 큰 카드 */
+.clock-row.sizer { --avail: 96vw; --maxh: 80vh; --ratio: 1; --gap: 1.6vmin; }
+.clock-row.sizer.with-secs { --avail: 88vw; }
+.clock-row { display: flex; align-items: flex-end; gap: 1.4vmin; }
 .sw-row.sizer { --avail: 68vw; --maxh: 52vh; }
 
 /* ===== 플립 카드 ===== */
@@ -165,6 +170,23 @@ body[data-view="stopwatch"] #view-stopwatch { display: flex; }
 }
 
 /* ===== 시계 ===== */
+#view-clock { padding-bottom: 0; }
+#view-clock .date {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 2.2vh);
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.secs {
+  font-family: var(--font-digit);
+  font-size: calc(var(--ch) * 0.1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--muted);
+  padding-bottom: calc(var(--ch) * 0.02);
+}
 .ampm {
   position: absolute;
   /* 카드 바깥 왼쪽 아래 */
